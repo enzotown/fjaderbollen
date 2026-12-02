@@ -90,7 +90,7 @@ function layout() {
   LAY.A = Math.max(150 * s, Math.min(330 * s, rum * 0.72));   // bollens högsta höjd
   LAY.g = 3.55 * LAY.A;                                      // falltid ca 1,5 s
   LAY.zoneTop = groundY - LAY.A * 0.66;                      // här går det att sparka
-  LAY.stars = { x: 15 + 20 * s, y: topBar * 0.5, r: 15 * s, gap: 36 * s };
+  LAY.stars = { x: 84 + 15 * s, y: topBar * 0.5, r: 15 * s, gap: 36 * s };   // till höger om Kottens hörn (80 × 80)
   LAY.rekord = { x: W - 15 - 20 * s, y: topBar * 0.5 };
 
   /* Efter en vridning: håll bollen innanför scenen och hindra att den far iväg. */
