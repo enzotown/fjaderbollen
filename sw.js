@@ -1,5 +1,5 @@
 /* Fjäderbollen — offline efter första besöket. */
-const CACHE = 'kotten-fjaderbollen-v5';
+const CACHE = 'kotten-fjaderbollen-v6';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
