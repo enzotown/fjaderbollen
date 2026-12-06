@@ -5,6 +5,9 @@
    Den fysiska leken är jianzi (Kina/Vietnam) — en fjäderboll som hålls uppe med foten. */
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent.
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -142,6 +145,7 @@ function sparka() {
     konfetti(20);
     stjarnLjud();
     const n = G.total / STJARN_MAL;
+    if (G.mode === 'spel') report('level', n);
     say(n === 1 ? 'En stjärna!' : n === 2 ? 'En stjärna till!' : 'Åh, tre stjärnor!', true);
     if (n === 3 && G.mode === 'spel') schedule(1.25, tillFest);
   }
@@ -161,6 +165,7 @@ function landa() {
   fallLjud();
   say(G.count > 0 ? 'Oj, den föll!' : 'Håll den i luften!', true);
   G.count = 0;
+  if (G.mode === 'spel') report('hint'); // the ball fell: another try
   if (G.mode !== 'intro' && !G.plan) {
     G.plan = true;
     schedule(1.35, function () { G.plan = false; if (G.phase === 'nere' && G.mode !== 'intro') startLuft(); });
@@ -179,10 +184,12 @@ function startSpel() {
   G.mode = 'spel'; G.count = 0; G.total = 0; G.festSagd = false;
   G.msg = ''; G.msgT = 0; G.konfetti.length = 0;
   startLuft();
+  report('round_start');
   say('Håll fjäderbollen i luften!', true);
 }
 
 function tillFest() {
+  if (G.mode === 'spel') report('round_done', 100); // three stars: the task is done
   G.mode = 'fest'; G.festSagd = true;
   konfetti(70); festLjud();
   say('Nu sparkar vi fritt!', true);
